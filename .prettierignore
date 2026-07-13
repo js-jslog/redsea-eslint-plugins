@@ -1,0 +1,6 @@
+# Packages self-format via `pnpm -r prettier-all`.
+packages/
+
+# Generated / no-parser.
+node_modules/
+pnpm-lock.yaml

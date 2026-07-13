@@ -1,0 +1,12 @@
+# Files for which prettier has no parser
+.gitignore
+.prettierignore
+.npmrc
+
+# Remember that prettier will automatically
+# exclude files which are mentioned in the
+# .gitignore, so you don't need to duplicate them
+# here. Try removing coverage from your .gitignore
+# and running `pnpm prettier-checkonly` to see
+# all the warnings that the .gitignore saves us
+# from.

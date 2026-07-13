@@ -1,0 +1,35 @@
+###############################################
+# Do not allow push if there are uncommitted
+# changes. This is to prevent the pre-push hook
+# passing only by virtue of changes which aren't
+# going to be included in the commits sent with
+# this push.
+# This does not `exit 1` in the presence of
+# untracked files. This is because identifying
+# untracked files is a bit ugly and will make this
+# block harder to maintain. It is difficult to
+# imagine an untracked file making the difference
+# between a valid and invalid project unless the
+# project was already invalid in the previous
+# commit because it was referencing a non-existant
+# file. And that state shouldn't be possible to
+# get in to because of the other existing checks.
+###############################################
+if ! git diff --quiet || ! git diff --cached --quiet; then
+  echo "❌ Please commit or stash your changes before pushing."
+  exit 1
+fi
+
+###############################################
+# The thing to fail quickest on are the tests
+# because they are the most likely to have
+# slipped through the pre-commit checks.
+# Formatting, linting and typechecks are less
+# likely to have been missed by IDE tooling and
+# the pre-commit checks but they may have been
+# for a variety of reasons.
+###############################################
+pnpm install
+pnpm test
+pnpm lint-all
+pnpm prettier-checkonly

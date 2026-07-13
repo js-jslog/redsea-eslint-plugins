@@ -1,0 +1,24 @@
+{
+  "name": "redsea-eslint-plugins",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "prepare": "husky",
+    "test": "pnpm -r test",
+    "lint-all": "eslint . && pnpm -r lint-all",
+    "lint-all-fix": "eslint . --fix && pnpm -r lint-all-fix",
+    "prettier-all": "prettier . --write && pnpm -r prettier-all",
+    "prettier-checkonly": "prettier . --check && pnpm -r prettier-checkonly",
+    "lint-and-more-staged": "pnpm -r --workspace-concurrency=1 lint-and-more-staged",
+    "clean-root": "rm -rf node_modules/ .pnpm-store/",
+    "clean-all": "pnpm clean-root && pnpm -r clean",
+    "publish-all": "bash publish-all.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "catalog:",
+    "eslint": "catalog:",
+    "globals": "catalog:",
+    "husky": "catalog:",
+    "prettier": "catalog:"
+  }
+}

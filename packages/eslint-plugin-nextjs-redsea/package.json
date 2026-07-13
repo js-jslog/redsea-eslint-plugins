@@ -1,0 +1,40 @@
+{
+  "name": "@redsea/eslint-plugin-nextjs",
+  "version": "2.1.0",
+  "main": "index.js",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "index.js",
+    "clt-*.js",
+    "svr-*.js",
+    "README.md"
+  ],
+  "scripts": {
+    "prettier-all": "prettier . --write",
+    "prettier-checkonly": "prettier . --check",
+    "lint-all": "eslint . --no-cache",
+    "lint-all-fix": "eslint . --no-cache --fix",
+    "lint-and-more-staged": "lint-staged",
+    "test": "jest",
+    "clean": "rm -rf node_modules/ coverage/",
+    "prepublishOnly": "pnpm prettier-checkonly && pnpm lint-all && pnpm run test"
+  },
+  "peerDependencies": {
+    "eslint": "catalog:"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "catalog:",
+    "@eslint/js": "catalog:",
+    "eslint": "catalog:",
+    "globals": "catalog:",
+    "eslint-config-prettier": "catalog:",
+    "eslint-plugin-jest": "catalog:",
+    "eslint-plugin-json": "catalog:",
+    "eslint-plugin-simple-import-sort": "catalog:",
+    "jest": "catalog:",
+    "lint-staged": "catalog:",
+    "prettier": "catalog:"
+  }
+}
